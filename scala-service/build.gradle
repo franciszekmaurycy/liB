@@ -1,0 +1,26 @@
+plugins {
+    id 'scala'
+    id 'application'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+application {
+    mainClass = 'dev.lib.scala.ScalaLibraryApp'
+}
+
+dependencies {
+    implementation 'org.scala-lang:scala3-library_3:3.3.4'
+    implementation 'com.fasterxml.jackson.module:jackson-module-scala_3:2.18.2'
+
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
