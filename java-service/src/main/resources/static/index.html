@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>liB</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="controls">
+            <input id="search" type="search" placeholder="szukaj tytułu lub autora..." autocomplete="off">
+
+            <div class="segmented" role="group" aria-label="filtr statusu">
+                <button class="seg-btn active" data-status="all">wszystkie</button>
+                <button class="seg-btn" data-status="READ">przeczytane</button>
+                <button class="seg-btn" data-status="READING">w trakcie</button>
+                <button class="seg-btn" data-status="UNREAD">nieprzeczytane</button>
+            </div>
+
+            <div class="segmented" role="group" aria-label="model rekomendacji">
+                <button class="seg-btn active" data-model="cosine">cosine</button>
+                <button class="seg-btn" data-model="jaccard">jaccard</button>
+            </div>
+        </div>
+
+        <div class="brand">
+            <h1>liB</h1>
+            <span id="stats" class="meta"></span>
+        </div>
+    </header>
+
+    <main class="layout">
+        <section class="panel catalog-panel">
+            <div class="panel-head">
+                <h2>biblioteka (przynajmniej jej mniej cringeowa połowa)</h2>
+                <span id="visible-count" class="meta"></span>
+            </div>
+            <div id="book-list" class="book-list"></div>
+        </section>
+
+        <aside class="sidebar">
+            <section class="panel">
+                <div class="panel-head">
+                    <h2>podobne w bibliotece</h2>
+                    <span id="similar-model" class="meta"></span>
+                </div>
+                <div id="selected-book" class="selected-book"></div>
+                <div id="similar-list" class="reco-list"></div>
+            </section>
+
+            <section class="panel">
+                <div class="panel-head">
+                    <h2>co dalej</h2>
+                    <span id="next-model" class="meta"></span>
+                </div>
+                <div id="next-list" class="reco-list"></div>
+            </section>
+        </aside>
+    </main>
+
+    <script src="/app.js"></script>
+</body>
+</html>
