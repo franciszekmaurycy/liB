@@ -1,0 +1,16 @@
+server:
+  port: 8080
+
+lib:
+  catalog-path: ${LIB_CATALOG_PATH:../data/catalog.json}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,prometheus
+  metrics:
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+        lib.recommendation.latency: true
