@@ -16,6 +16,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.NoSuchElementException;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 import java.util.function.Supplier;
@@ -83,6 +84,49 @@ public class RecommendationService {
                 .orElseThrow(() -> new NoSuchElementException("Nie znaleziono książki o id: " + bookId));
         cache.clear();
         return updated;
+    }
+
+    public Book addBook(
+            String title,
+            String author,
+            String school,
+            Integer year,
+            String publisher,
+            BookStatus status,
+            Set<String> tags
+    ) {
+        if (title == null || title.isBlank()) {
+            throw new IllegalArgumentException("Tytuł książki jest wymagany");
+        }
+        if (author == null || author.isBlank()) {
+            throw new IllegalArgumentException("Autor książki jest wymagany");
+        }
+        if (year != null && (year < 1400 || year > 2100)) {
+            throw new IllegalArgumentException("Niepoprawny rok wydania: " + year);
+        }
+
+        BookStatus resolvedStatus = status != null ? status : BookStatus.UNREAD;
+        String resolvedSchool = school == null ? "" : school.trim();
+        String resolvedPublisher = publisher == null ? "" : publisher.trim();
+        Set<String> resolvedTags = tags == null
+                ? Set.of()
+                : tags.stream()
+                        .map(String::trim)
+                        .filter(tag -> !tag.isEmpty())
+                        .map(String::toLowerCase)
+                        .collect(Collectors.toUnmodifiableSet());
+
+        Book created = repository.create(
+                title.trim(),
+                author.trim(),
+                resolvedSchool,
+                year,
+                resolvedPublisher,
+                resolvedStatus,
+                resolvedTags
+        );
+        cache.clear();
+        return created;
     }
 
     private SimilarityModel resolveModel(String modelName) {

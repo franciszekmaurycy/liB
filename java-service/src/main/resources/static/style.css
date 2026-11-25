@@ -326,6 +326,56 @@ body {
     color: var(--text-muted);
 }
 
+.add-book-panel {
+    border-bottom: 1px solid var(--line-soft);
+    background: var(--paper);
+    padding: 8px 16px;
+}
+
+.add-book-toggle {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+    user-select: none;
+}
+
+.add-book-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.add-book-form input,
+.add-book-form select {
+    font-family: inherit;
+    font-size: 12px;
+    padding: 6px 8px;
+    border: 1px solid var(--line-soft);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--ink);
+}
+
+.add-book-submit {
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border: 1px solid var(--ink);
+    border-radius: var(--radius-btn);
+    background: var(--ink);
+    color: var(--surface);
+    cursor: pointer;
+}
+
+.add-book-error {
+    grid-column: 1 / -1;
+    font-size: 12px;
+    color: #b42318;
+}
+
 @media (max-width: 900px) {
     .layout {
         grid-template-columns: 1fr;

@@ -24,6 +24,9 @@ const els = {
     similarModel: document.getElementById('similar-model'),
     nextModel: document.getElementById('next-model'),
     search: document.getElementById('search'),
+    addForm: document.getElementById('add-book-form'),
+    addPanel: document.getElementById('add-book-panel'),
+    addError: document.getElementById('add-book-error'),
 };
 
 async function api(path, options) {
@@ -235,6 +238,40 @@ els.search.addEventListener('input', () => {
     state.query = els.search.value;
     applyFilter();
     loadSimilar();
+});
+
+els.addForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    els.addError.textContent = '';
+
+    const data = new FormData(els.addForm);
+    const yearRaw = String(data.get('year') || '').trim();
+    const tagsRaw = String(data.get('tags') || '');
+    const payload = {
+        title: String(data.get('title') || ''),
+        author: String(data.get('author') || ''),
+        school: String(data.get('school') || ''),
+        year: yearRaw ? Number(yearRaw) : null,
+        publisher: String(data.get('publisher') || ''),
+        status: String(data.get('status') || 'UNREAD'),
+        tags: tagsRaw.split(',').map(t => t.trim()).filter(Boolean),
+    };
+
+    try {
+        const created = await api('/api/books', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+        });
+        state.allBooks = [...state.allBooks, created];
+        state.selectedId = created.id;
+        els.addForm.reset();
+        els.addPanel.open = false;
+        applyFilter();
+        await Promise.all([loadSimilar(), loadNextReads()]);
+    } catch (err) {
+        els.addError.textContent = 'Nie udało się dodać pozycji (sprawdź wymagane pola).';
+    }
 });
 
 async function init() {

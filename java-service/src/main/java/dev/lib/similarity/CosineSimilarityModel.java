@@ -34,25 +34,43 @@ public class CosineSimilarityModel implements SimilarityModel {
     }
 
     private double[] averageVector(List<Book> books) {
-        int dimensions = books.getFirst().vector().length;
+        int dimensions = books.stream()
+                .mapToInt(b -> b.vector() == null ? 0 : b.vector().length)
+                .max()
+                .orElse(0);
+        if (dimensions == 0) {
+            return new double[0];
+        }
         double[] sum = new double[dimensions];
+        int count = 0;
         for (Book book : books) {
             double[] vec = book.vector();
-            for (int i = 0; i < dimensions; i++) {
+            if (vec == null || vec.length == 0) {
+                continue;
+            }
+            int len = Math.min(dimensions, vec.length);
+            for (int i = 0; i < len; i++) {
                 sum[i] += vec[i];
             }
+            count++;
         }
-        for (int i = 0; i < dimensions; i++) {
-            sum[i] /= books.size();
+        if (count > 0) {
+            for (int i = 0; i < dimensions; i++) {
+                sum[i] /= count;
+            }
         }
         return sum;
     }
 
     private double cosine(double[] u, double[] v) {
+        if (u == null || v == null || u.length == 0 || v.length == 0) {
+            return 0.0;
+        }
+        int len = Math.min(u.length, v.length);
         double dot = 0.0;
         double normU = 0.0;
         double normV = 0.0;
-        for (int i = 0; i < u.length; i++) {
+        for (int i = 0; i < len; i++) {
             dot += u[i] * v[i];
             normU += u[i] * u[i];
             normV += v[i] * v[i];

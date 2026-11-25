@@ -37,6 +37,24 @@
                 <h2>biblioteka (przynajmniej jej mniej cringeowa połowa)</h2>
                 <span id="visible-count" class="meta"></span>
             </div>
+            <details id="add-book-panel" class="add-book-panel">
+                <summary class="add-book-toggle">+ dodaj pozycję</summary>
+                <form id="add-book-form" class="add-book-form">
+                    <input name="title" type="text" placeholder="tytuł *" required>
+                    <input name="author" type="text" placeholder="autor *" required>
+                    <input name="year" type="number" placeholder="rok (np. 2024)" min="1400" max="2100">
+                    <input name="school" type="text" placeholder="kategoria / szkoła">
+                    <input name="publisher" type="text" placeholder="wydawca">
+                    <input name="tags" type="text" placeholder="tagi (po przecinku)">
+                    <select name="status">
+                        <option value="UNREAD">nieprzeczytana</option>
+                        <option value="READING">w trakcie</option>
+                        <option value="READ">przeczytana</option>
+                    </select>
+                    <button type="submit" class="add-book-submit">dodaj</button>
+                    <span id="add-book-error" class="add-book-error"></span>
+                </form>
+            </details>
             <div id="book-list" class="book-list"></div>
         </section>
 

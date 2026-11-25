@@ -108,4 +108,42 @@ class RecommendationServiceTest {
     void unknownModelThrowsIllegalArgumentException() {
         assertThrows(IllegalArgumentException.class, () -> service.nextReads("unknown", 5));
     }
+
+    @Test
+    void addBookRejectsBlankTitle() {
+        assertThrows(IllegalArgumentException.class, () ->
+                service.addBook("  ", "Autor", "", 2024, "", BookStatus.UNREAD, Set.of("java")));
+    }
+
+    @Test
+    void addBookNormalizesTagsAndInvalidatesCache() {
+        Book created = new Book(5L, "Effective Java", "Joshua Bloch", "JVM", 2018,
+                "Addison-Wesley", "", BookStatus.UNREAD, Set.of("java", "oop"), new double[0]);
+
+        when(repository.findById(1L)).thenReturn(Optional.of(mises));
+        when(repository.findAll()).thenReturn(List.of(mises, rothbard, fiction));
+        when(repository.create("Effective Java", "Joshua Bloch", "JVM", 2018, "Addison-Wesley",
+                BookStatus.UNREAD, Set.of("java", "oop"))).thenReturn(created);
+
+        service.similarBooks(1L, "cosine", 2);
+        Book saved = service.addBook(" Effective Java ", " Joshua Bloch ", " JVM ", 2018,
+                " Addison-Wesley ", null, Set.of(" Java ", "OOP", " "));
+        service.similarBooks(1L, "cosine", 2);
+
+        assertEquals(5L, saved.id());
+        verify(repository, times(2)).findAll();
+    }
+
+    @Test
+    void cosineHandlesBookWithEmptyVector() {
+        Book custom = new Book(5L, "Effective Java", "Joshua Bloch", "", 2018,
+                "", "", BookStatus.UNREAD, Set.of("java"), new double[0]);
+        when(repository.findById(1L)).thenReturn(Optional.of(mises));
+        when(repository.findAll()).thenReturn(List.of(mises, rothbard, custom));
+
+        List<Recommendation> result = service.similarBooks(1L, "cosine", 3);
+
+        assertEquals(2, result.size());
+        assertEquals(0.0, result.get(1).score());
+    }
 }

@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -19,6 +20,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 import java.util.Map;
 import java.util.NoSuchElementException;
+import java.util.Set;
 
 @RestController
 @RequestMapping("/api")
@@ -42,6 +44,20 @@ public class LibraryController {
                 .filter(book -> matchesStatus(book, status))
                 .filter(book -> matchesQuery(book, query))
                 .toList();
+    }
+
+    @PostMapping("/books")
+    public ResponseEntity<Book> createBook(@RequestBody CreateBookRequest request) {
+        Book created = recommendationService.addBook(
+                request.title(),
+                request.author(),
+                request.school(),
+                request.year(),
+                request.publisher(),
+                request.status(),
+                request.tags()
+        );
+        return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
 
     @PatchMapping("/books/{id}/status")
@@ -94,5 +110,16 @@ public class LibraryController {
     }
 
     public record StatusRequest(BookStatus status) {
+    }
+
+    public record CreateBookRequest(
+            String title,
+            String author,
+            String school,
+            Integer year,
+            String publisher,
+            BookStatus status,
+            Set<String> tags
+    ) {
     }
 }
