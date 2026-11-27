@@ -43,7 +43,7 @@ class LibraryControllerIntegrationTest {
 
         assertTrue(html.contains("Meet Hareco, the real-world evolution of liB"));
         assertTrue(html.contains("Open Hareco"));
-        assertTrue(html.contains("https://scouting4men.pl/harce/"));
+        assertTrue(html.contains("https://harce.byst.re/harce/"));
         assertTrue(html.contains("https://github.com/franciszekmaurycy/Hareco"));
         assertTrue(html.contains("biblioteka (przynajmniej jej mniej cringeowa połowa)"));
     }

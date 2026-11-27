@@ -6,7 +6,7 @@
 > Right after sending my CV, I took this exact recommendation engine architecture and deployed it to a real-world product I maintain — **[Hareco](https://github.com/franciszekmaurycy/Hareco)** (607 historical Polish scouting games, 24D calibrated feature vectors, Cosine & Jaccard models, contextual pre-filtering, and explainable match scores).
 >
 > - **New GitHub Repo (recommended for code review):** [github.com/franciszekmaurycy/Hareco](https://github.com/franciszekmaurycy/Hareco)
-> - **Live Demo:** [scouting4men.pl/harce](https://scouting4men.pl/harce/) *(Polish UI for scout leaders; interactive demo starts automatically in 3s)*
+> - **Live Demo:** [harce.byst.re/harce](https://harce.byst.re/harce/) *(Polish UI for scout leaders; interactive demo starts automatically in 3s)*
 >
 > *This repository (`liB`) stays online as the original CV prototype (including the twin Scala 3 service and Prometheus/Grafana setup).*
 
