@@ -389,3 +389,157 @@ body {
         max-height: 460px;
     }
 }
+
+
+/* ==========================================================================
+   HARECO INTERSTITIAL (PORTFOLIO UPDATE OVERLAY)
+   ========================================================================== */
+body.interstitial-open {
+    overflow: hidden;
+}
+
+.interstitial {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(242, 240, 233, 0.94);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.interstitial.is-hidden {
+    display: none;
+}
+
+.interstitial-card {
+    width: 100%;
+    max-width: 560px;
+    background: var(--surface);
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius-card);
+    box-shadow: 6px 6px 0 var(--ink);
+    padding: 28px 30px 24px;
+}
+
+.interstitial-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    background: var(--paper);
+    border: 1px solid var(--line-soft);
+    border-radius: 999px;
+    padding: 4px 10px;
+    margin-bottom: 14px;
+}
+
+.interstitial-title {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    margin-bottom: 12px;
+}
+
+.interstitial-text {
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #32312d;
+    margin-bottom: 22px;
+}
+
+.interstitial-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.interstitial-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 12px 16px;
+    border-radius: var(--radius-btn);
+    border: 1.5px solid var(--ink);
+    cursor: pointer;
+    transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.1s ease;
+}
+
+.interstitial-btn--primary {
+    background: var(--ink);
+    color: var(--surface);
+    box-shadow: 3px 3px 0 #7b776e;
+}
+
+.interstitial-btn--primary:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 #7b776e;
+}
+
+.interstitial-btn--secondary {
+    background: var(--paper);
+    color: var(--ink);
+}
+
+.interstitial-btn--secondary:hover {
+    background: var(--surface-muted);
+}
+
+.interstitial-btn--ghost {
+    background: transparent;
+    color: var(--text-muted);
+    border-color: var(--line-soft);
+    font-weight: 500;
+    padding: 9px 14px;
+}
+
+.interstitial-btn--ghost:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+}
+
+.interstitial-note {
+    margin-top: 16px;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--text-muted);
+}
+
+.hareco-pill {
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--ink);
+    color: var(--surface);
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    padding: 4px 10px;
+    cursor: pointer;
+    transition: opacity 0.12s ease;
+}
+
+.hareco-pill:hover {
+    opacity: 0.84;
+}
+
+@media (max-width: 520px) {
+    .interstitial-card {
+        padding: 22px 20px 18px;
+        box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .interstitial-title {
+        font-size: 20px;
+    }
+}

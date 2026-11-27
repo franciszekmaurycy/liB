@@ -274,7 +274,49 @@ els.addForm.addEventListener('submit', async (event) => {
     }
 });
 
+const INTERSTITIAL_KEY = 'hareco_interstitial_dismissed';
+
+function initInterstitial() {
+    const overlay = document.getElementById('hareco-interstitial');
+    const continueBtn = document.getElementById('continue-lib-btn');
+    const reopenBtn = document.getElementById('open-hareco-banner');
+    if (!overlay) return;
+
+    const show = () => {
+        overlay.classList.remove('is-hidden');
+        document.body.classList.add('interstitial-open');
+    };
+
+    const hide = () => {
+        overlay.classList.add('is-hidden');
+        document.body.classList.remove('interstitial-open');
+        try {
+            sessionStorage.setItem(INTERSTITIAL_KEY, '1');
+        } catch (_) {}
+    };
+
+    let dismissed = false;
+    try {
+        dismissed = sessionStorage.getItem(INTERSTITIAL_KEY) === '1';
+    } catch (_) {}
+
+    if (dismissed) {
+        overlay.classList.add('is-hidden');
+    } else {
+        show();
+    }
+
+    if (continueBtn) continueBtn.addEventListener('click', hide);
+    if (reopenBtn) reopenBtn.addEventListener('click', show);
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !overlay.classList.contains('is-hidden')) {
+            hide();
+        }
+    });
+}
+
 async function init() {
+    initInterstitial();
     await loadAllBooks();
     await Promise.all([loadSimilar(), loadNextReads()]);
 }

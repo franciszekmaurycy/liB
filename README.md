@@ -1,5 +1,17 @@
 # liB
 
+> [!IMPORTANT]
+> **Looking for my main Java 21 + Spring Boot recommendation project?**
+>
+> Right after sending my CV, I took this exact recommendation engine architecture and deployed it to a real-world product I maintain — **[Hareco](https://github.com/franciszekmaurycy/Hareco)** (607 historical Polish scouting games, 24D calibrated feature vectors, Cosine & Jaccard models, contextual pre-filtering, and explainable match scores).
+>
+> - **New GitHub Repo (recommended for code review):** [github.com/franciszekmaurycy/Hareco](https://github.com/franciszekmaurycy/Hareco)
+> - **Live Demo:** [scouting4men.pl/harce](https://scouting4men.pl/harce/) *(Polish UI for scout leaders; interactive demo starts automatically in 3s)*
+>
+> *This repository (`liB`) stays online as the original CV prototype (including the twin Scala 3 service and Prometheus/Grafana setup).*
+
+---
+
 Minimalistyczny katalog własnego księgozbioru (117 książek) i lokalny silnik rekomendacji rozdzielony na warstwę przygotowania cech offline (Python) oraz serwowanie online na JVM (Java 21 + Spring Boot oraz bliźniaczy moduł w Scali 3).
 
 ## Architektura
